@@ -1,9 +1,9 @@
-﻿# ---- crypto: 引入 vendor HAL 的 rc（keymaster / gatekeeper / qseecom） ----
+# ---- crypto: 引入 vendor HAL 的 rc（keymaster / gatekeeper / qseecom） ----
 import /vendor/etc/init/qseecomd.rc
 import /vendor/etc/init/vendor.qti.hardware.qseecom@1.0-service.rc
 import /vendor/etc/init/android.hardware.keymaster@4.1-service-qti.rc
 import /vendor/etc/init/android.hardware.gatekeeper@1.0-service-qti.rc
-# OPPO Watch X2 (OWW251) - recovery init 扩展
+# OPPO Watch Sport (OWW235) - recovery init 扩展
 # TWRP 的 init.rc 会 import /init.recovery.${ro.hardware}.rc，本机 ro.hardware=qcom。
 #
 # 这里只做两件事：
@@ -42,8 +42,7 @@ on property:ro.boot.usbcontroller=*
     write /sys/class/udc/${ro.boot.usbcontroller}/device/../mode peripheral
 
 on fs
-    # UFS 控制器 -> bootdevice / by-name
+    # 块设备控制器 -> bootdevice / by-name
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
     symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
     symlink /dev/block/platform/soc/${ro.boot.bootdevice}/by-name /dev/block/by-name
-

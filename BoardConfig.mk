@@ -1,11 +1,11 @@
 #
-# TWRP device tree - OPPO Watch X2 (OWW251), Qualcomm monaco (SDW4100 class)
+# TWRP device tree - OPPO Watch Sport (OWW235), Qualcomm monaco
 # Pure 32-bit arm, A-only partitions, dynamic partitions inside /super.
 #
 # 所有数值均取自真机 GPT / super 元数据 / 原厂 fstab.qcom，不用生成器占位值。
 #
 
-DEVICE_PATH := device/oppo/OWW251
+DEVICE_PATH := device/oppo/OWW235
 
 # 允许最小 manifest
 ALLOW_MISSING_DEPENDENCIES := true
@@ -133,7 +133,7 @@ TW_NO_SCREEN_TIMEOUT := true
 TW_MAX_BRIGHTNESS := 255
 TW_DEFAULT_BRIGHTNESS := 128
 TW_BRIGHTNESS_PATH := /sys/class/backlight/panel0-backlight/brightness
-TW_DEVICE_VERSION := OWW251
+TW_DEVICE_VERSION := OWW235
 TW_SKIP_COMPATIBILITY_CHECK := true
 
 # 本机 ABL 不传 androidboot.usbcontroller，TWRP 自带的 legacy android_usb init rc
@@ -142,7 +142,7 @@ TW_SKIP_COMPATIBILITY_CHECK := true
 #（configfs + ffs.mtp 全套，UDC 名在 init.recovery.qcom.rc 里写死）。
 TW_EXCLUDE_DEFAULT_USB_INIT := true
 
-TW_OVERRIDE_SYSTEM_PROPS := "ro.build.fingerprint=OPPO/OWW251/OWW251:11/RKQ1.220916.001.11_A.87.250318010337/01:user/release-keys;ro.product.device=OWW251;ro.product.model=OWW251;ro.hardware=qcom"
+TW_OVERRIDE_SYSTEM_PROPS := "ro.build.fingerprint=OPPO/OWW235/OWW235:11/RKQ1.220916.001.11_A.81.261009234121/01:user/release-keys;ro.product.device=OWW235;ro.product.model=OWW235;ro.hardware=qcom"
 
 # ---------------------------------------------------------------------------
 # 修复 1：动态分区必须开这个才会 map /dev/block/mapper/*
@@ -171,4 +171,3 @@ TW_HAS_DOWNLOAD_MODE := true
 #TW_INCLUDE_CRYPTO_FBE := true
 #TW_INCLUDE_FBE_METADATA_DECRYPT := true
 #TW_CRYPTO_USE_SYSTEM_VOLD := true
-
