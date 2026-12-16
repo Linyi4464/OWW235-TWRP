@@ -142,7 +142,7 @@ TW_SKIP_COMPATIBILITY_CHECK := true
 #（configfs + ffs.mtp 全套，UDC 名在 init.recovery.qcom.rc 里写死）。
 TW_EXCLUDE_DEFAULT_USB_INIT := true
 
-TW_OVERRIDE_SYSTEM_PROPS := "ro.build.fingerprint=OPPO/OWW235/OWW235:11/RKQ1.220916.001.11_A.81.261009234121/01:user/release-keys;ro.product.device=OWW235;ro.product.model=OWW235;ro.hardware=qcom"
+TW_OVERRIDE_SYSTEM_PROPS := "ro.build.fingerprint=OPPO/OWW235/OWW235:11/RKQ1.220916.001.11_A.81.261009234121/01:user/release-keys;ro.product.name=OWW235;ro.product.device=OWW235;ro.product.model=OWW235;ro.product.brand=OPPO;ro.product.manufacturer=OPPO;ro.hardware=qcom"
 
 # ---------------------------------------------------------------------------
 # 修复 1：动态分区必须开这个才会 map /dev/block/mapper/*
@@ -161,13 +161,12 @@ TW_HAS_EDL_MODE := true
 TW_HAS_DOWNLOAD_MODE := true
 
 # ---------------------------------------------------------------------------
-# 修复 4：/data 解密（FBE v2 + metadata 加密 + wrappedkey_v0）
+# /data 解密（FBE v2 + metadata 加密 + wrappedkey_v0）
+# OWW235 的 userdata 是 FBE 加密的，必须启用 crypto；同时 device.mk 会复制
+# vendor keymaster/gatekeeper/qseecom blobs 到 recovery ramdisk。
+# （对应上游 2026-12-15 crypto 更新。）
 # ---------------------------------------------------------------------------
-# ---------------------------------------------------------------------------
-# /data 加密：本机 userdata 默认不加密（未启用 metadata/FBE），
-# 所以不编 crypto，也就不需要 vendor keymaster/gatekeeper blobs。
-# 如果以后换了会加密的 ROM，再打开下面三行并补回 keymaster blobs：
-#TW_INCLUDE_CRYPTO := true
-#TW_INCLUDE_CRYPTO_FBE := true
-#TW_INCLUDE_FBE_METADATA_DECRYPT := true
+TW_INCLUDE_CRYPTO := true
+TW_INCLUDE_CRYPTO_FBE := true
+TW_INCLUDE_FBE_METADATA_DECRYPT := true
 #TW_CRYPTO_USE_SYSTEM_VOLD := true
