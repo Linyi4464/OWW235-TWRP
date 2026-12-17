@@ -125,7 +125,6 @@ TW_THEME := watch_mdpi
 TW_ROUND_SCREEN := true
 TW_EXTRA_LANGUAGES := true
 TW_DEFAULT_LANGUAGE := zh_CN
-TW_SCREEN_BLANK_ON_BOOT := true
 TW_INPUT_BLACKLIST := "hbtp_vm"
 TW_USE_TOOLBOX := true
 TW_EXCLUDE_TWRPAPP := true
@@ -136,11 +135,10 @@ TW_BRIGHTNESS_PATH := /sys/class/backlight/panel0-backlight/brightness
 TW_DEVICE_VERSION := OWW235
 TW_SKIP_COMPATIBILITY_CHECK := true
 
-# 本机 ABL 不传 androidboot.usbcontroller，TWRP 自带的 legacy android_usb init rc
-# 和 configfs 触发器都拿不到 UDC 名，adb/MTP 会整体失效。
-# 这里关掉 TWRP 的默认 USB init，改用设备树里的 recovery/root/init.recovery.usb.rc
-#（configfs + ffs.mtp 全套，UDC 名在 init.recovery.qcom.rc 里写死）。
-TW_EXCLUDE_DEFAULT_USB_INIT := true
+# TW_EXCLUDE_DEFAULT_USB_INIT 不要开：TWRP 11 的 init.rc 本身已经带完整 configfs
+#（adb / sideload / fastboot 的 g1 建链、functionfs 挂载、UDC 绑定全在里面）。
+# 再自己写一份 init.recovery.usb.rc 会和它抢同一个 g1，adb 反而起不来。
+# sys.usb.controller 仍在 init.recovery.qcom.rc 的 on init 里设置。
 
 TW_OVERRIDE_SYSTEM_PROPS := "ro.build.fingerprint=OPPO/OWW235/OWW235:11/RKQ1.220916.001.11_A.81.261009234121/01:user/release-keys;ro.product.name=OWW235;ro.product.device=OWW235;ro.product.model=OWW235;ro.product.brand=OPPO;ro.product.manufacturer=OPPO;ro.hardware=qcom"
 
@@ -161,12 +159,9 @@ TW_HAS_EDL_MODE := true
 TW_HAS_DOWNLOAD_MODE := true
 
 # ---------------------------------------------------------------------------
-# /data 解密（FBE v2 + metadata 加密 + wrappedkey_v0）
-# OWW235 的 userdata 是 FBE 加密的，必须启用 crypto；同时 device.mk 会复制
-# vendor keymaster/gatekeeper/qseecom blobs 到 recovery ramdisk。
-# （对应上游 2026-12-15 crypto 更新。）
+# /data 解密：OWW235 是纯 FBE（fscrypt + wrappedkey_v0），没有 metadata 加密。
+# TWRP 仍需要 keymaster@3.0.so 等系统库；device.mk 会把它们复制进 ramdisk。
 # ---------------------------------------------------------------------------
 TW_INCLUDE_CRYPTO := true
 TW_INCLUDE_CRYPTO_FBE := true
 TW_INCLUDE_FBE_METADATA_DECRYPT := true
-#TW_CRYPTO_USE_SYSTEM_VOLD := true
