@@ -125,6 +125,8 @@ TW_THEME := watch_mdpi
 TW_ROUND_SCREEN := true
 TW_EXTRA_LANGUAGES := true
 TW_DEFAULT_LANGUAGE := zh_CN
+# 2026-12-17 上游修复：msm 面板在 recovery 下逐帧 pan 会闪，改用单缓冲。
+RECOVERY_GRAPHICS_FORCE_SINGLE_BUFFER := true
 TW_INPUT_BLACKLIST := "hbtp_vm"
 TW_USE_TOOLBOX := true
 TW_EXCLUDE_TWRPAPP := true
@@ -159,9 +161,12 @@ TW_HAS_EDL_MODE := true
 TW_HAS_DOWNLOAD_MODE := true
 
 # ---------------------------------------------------------------------------
-# /data 解密：OWW235 是纯 FBE（fscrypt + wrappedkey_v0），没有 metadata 加密。
-# TWRP 仍需要 keymaster@3.0.so 等系统库；device.mk 会把它们复制进 ramdisk。
+# /data 解密：2026-12-17 上游先关闭。
+# 当前 FBE 解密链路会在 TWRP 内触发 keymaster CHECK / SIGABRT，导致 recovery
+# 被 init 反复拉起（闪 logo/黑屏循环）。关掉后 /data 保持加密不可解密。
+# 注意必须保持未定义（不能写成 false），否则 Android.mk 的 ifneq 非空会继续
+# 编入 fscrypt 相关组件。
 # ---------------------------------------------------------------------------
-TW_INCLUDE_CRYPTO := true
-TW_INCLUDE_CRYPTO_FBE := true
-TW_INCLUDE_FBE_METADATA_DECRYPT := true
+#TW_INCLUDE_CRYPTO := true
+#TW_INCLUDE_CRYPTO_FBE := true
+#TW_INCLUDE_FBE_METADATA_DECRYPT := true
