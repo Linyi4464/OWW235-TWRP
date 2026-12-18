@@ -161,12 +161,9 @@ TW_HAS_EDL_MODE := true
 TW_HAS_DOWNLOAD_MODE := true
 
 # ---------------------------------------------------------------------------
-# /data 解密：2026-12-17 上游先关闭。
-# 当前 FBE 解密链路会在 TWRP 内触发 keymaster CHECK / SIGABRT，导致 recovery
-# 被 init 反复拉起（闪 logo/黑屏循环）。关掉后 /data 保持加密不可解密。
-# 注意必须保持未定义（不能写成 false），否则 Android.mk 的 ifneq 非空会继续
-# 编入 fscrypt 相关组件。
+# /data 解密（crypto-4.1 分支）：使用 keymaster@4.1 直接实例并绕过 4.0 枚举；
+# 构建时由 patches/0001-crypto-keymaster-4.1-direct-and-no-abort.patch 修 TWRP 源码。
 # ---------------------------------------------------------------------------
-#TW_INCLUDE_CRYPTO := true
-#TW_INCLUDE_CRYPTO_FBE := true
-#TW_INCLUDE_FBE_METADATA_DECRYPT := true
+TW_INCLUDE_CRYPTO := true
+TW_INCLUDE_CRYPTO_FBE := true
+TW_INCLUDE_FBE_METADATA_DECRYPT := true
