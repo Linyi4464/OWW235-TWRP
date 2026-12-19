@@ -61,6 +61,15 @@ on fs
     chown system system /dev/ion
     chmod 0660 /dev/ion
 
+on fs
+    # TWRP 一进 Setup_Data_Partition 就会碰 FBE（比 on boot 更早），这时如果
+    # qseecomd / keymaster 还没起来，getService() 拿到空，日志里就是"HAL 通讯不上"。
+    # 所以在 on fs 里就先拉一遍；on boot 里再 start 一次是幂等的（已在跑就不动）。
+    start vendor.qseecomd
+    start qseecom-service
+    start vendor.keymaster-4-1
+    start gatekeeper-1-0
+
 # ---------------------------------------------------------------------------
 # crypto HAL 服务（2026-12-17 夜，分支 crypto-4.1：随解密一起恢复）
 #
@@ -117,13 +126,18 @@ service keystore_auth /system/bin/keystore_auth
 on boot
     chmod 0755 /system/bin/rebootedl.sh
     chmod 0755 /system/bin/twrp-crypto-check.sh
-    chmod 0755 /system/bin/install-twrp.sh
     chmod 0755 /system/bin/start-hal.sh
     chmod 0755 /system/bin/start-keymaster.sh
+    chmod 0755 /system/bin/fix-bcb.sh
+    chmod 0755 /system/bin/rebootsystem.sh
     chmod 0755 /vendor/bin/qseecomd
     chmod 0755 /vendor/bin/hw/android.hardware.keymaster@4.1-service-qti
     chmod 0755 /vendor/bin/hw/android.hardware.gatekeeper@1.0-service-qti
     chmod 0755 /vendor/bin/hw/vendor.qti.hardware.qseecom@1.0-service
+
+    # 开机先清一次 BCB：万一上次没清干净（ABL 读到 boot-recovery 就一直进
+    # recovery），这一步能把它挽救回来，之后 Reboot → System 才出得去。
+    exec /system/bin/sh /system/bin/fix-bcb.sh
 
     start vendor.qseecomd
     start qseecom-service
