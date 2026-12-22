@@ -173,5 +173,5 @@ on property:sys.usb.config=fastboot && property:sys.usb.configfs=1
     setprop sys.usb.ffs.ready 0
     start fastbootd
 
-on property:init.svc.adbd=stopped
+on property:init.svc.adbd=stopped && property:sys.usb.config=adb
     setprop sys.usb.ffs.ready 0
