@@ -172,6 +172,8 @@ on property:sys.usb.config=fastboot && property:sys.usb.configfs=1
     rm /config/usb_gadget/g1/configs/b.1/f2
     setprop sys.usb.ffs.ready 0
     start fastbootd
+    write /cache/backup/ffs_clear_qcom.marker qcom_cleanup_ran
 
 on property:init.svc.adbd=stopped && property:sys.usb.config=adb
     setprop sys.usb.ffs.ready 0
+    write /cache/backup/ffs_clear_adbd.marker adbd_stop_rule_ran
